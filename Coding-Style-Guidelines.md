@@ -35,12 +35,49 @@ All database tables should be camel-cased, not lowercase, with the following exc
 
 For consistency no other forms should be used. * String Concatenation: Strings may be concatenated using the "." operator. A space must always be added before and after the "." operator to improve readability:
 > $dish = 'Fruit' . ' ' . 'Salad';
+
 * When concatenating strings with the "." operator, it is permitted to break the statement into multiple lines to improve readability. In these cases, each successive line should be padded with whitespace such that the "."; operator is aligned under the "=" operator:
 > $sql = "SELECT `uID`, `uName` FROM `Users` "
 >      . "WHERE `uName ` = 'andrew' "
 >      . "ORDER BY `uName` ASC ";
 
 ### Arrays
+Numerically Indexed Arrays
+* Negative numbers are not permitted as indicies
+* It is strongly recommended that all arrays have a base index of 0.
+* When declarining indexed arrays with the array construct, a trailing space must be added after each comma delimiter to improve readability:
+> $sampleArray = array(1, 2, 3, 'Concrete');
 
+Associative Arrays
+* When declaring associative arrays with the array construct, it is encouraged to break the statement into multiple lines. In this case, each successive line must be padded with whitespace such that both the keys and the values are aligned. 
 
-Still more to bring over...
+### Classes and Methods/Functions
+* Class names ought to start at the leftmost edge of your code, with no indentation.
+* All braces after classes and function should start on the same line as the function/class directive.
+* When finishing out a class/function, braces ought to be on their own line, and always one per line. The final brace of a function or class should be at the same indent level as the beginning of that function/class. 
+* PHP5 keywords should be used when declaring class variables
+
+### Control Statements
+#### If/Else If/Else
+* Control statements based on the if and elseif constructs must have a single space before the opening parenthesis of the conditional, and a single space after the closing parenthesis.
+* Within the conditional statements between the parentheses, operators must be separated by spaces for readability. Inner parentheses are encouraged to improve logical grouping of larger conditionals.
+* The opening brace is written on the same line as the conditional statement. The closing brace is always written on it's own line. Any content within the braces must be indented with 4 spaces.
+* Use of the "elseif" construct is permitted but highly discouraged in favor of the "else if" combination.
+* Omitting braces for single-line if's or else's is NEVER allowed.
+
+#### Switch Statements
+* Control statements are written with the "switch" construct must have a single space before the opening parenthesis of the conditional statement, and also a single space after the closing parenthesis.
+* All content within the "switch" statement must be indented with 4 spaces. Content under each "case" statement must be indented an additional 4 spaces.
+> switch ($numPeople) {
+>     case 1:
+>         break;
+> 
+>     case 2:
+>         break;
+> 
+>     default:
+>         break;
+> }
+
+#### Alternative syntax
+* PHP's [alternative syntax for control structures](php.net/alternative_syntax) is not allowed.
