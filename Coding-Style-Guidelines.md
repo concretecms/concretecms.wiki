@@ -21,32 +21,44 @@ The following guidelines were largely taken from the old style guidelines at [Co
 All database tables should be camel-cased, not lowercase, with the following exceptions:
 * Tables specifically for blocks should start with "bt" in lowercase, and proceed from there on.
 * If a block uses multiple tables to store data, all tables should begin with block, and ought to include that block's base table name in their names. For example, if I have a poll block, which stores its core block data in btPoll, but I also have questions and results tables, my database tables ought to be:
-> btPoll
-> btPollQuestions
-> btPollAnswers
+```btPoll
+btPollQuestions
+btPollAnswers
+```
 
 ## Coding Style
 ### Strings
 * String Literals: When a string is literal (contains no variable substitutions), the apostrophe or "single quote" should be used to demarcate the string.
 * String Literals w/apostrophes: When a literal string itself contains apostrophes, it is permitted to demarcate the string with quotation marks or "double quotes".
 * Variable Substitution: Variable substitution is permitted using either of these two forms:
-> $greeting = "Hello $name, welcome back!";
-> $greeting = "Hello {$name}, welcome back!";
+
+```
+$greeting = "Hello $name, welcome back!";
+$greeting = "Hello {$name}, welcome back!";
+```
 
 For consistency no other forms should be used. * String Concatenation: Strings may be concatenated using the "." operator. A space must always be added before and after the "." operator to improve readability:
-> $dish = 'Fruit' . ' ' . 'Salad';
+
+```
+$dish = 'Fruit' . ' ' . 'Salad';
+```
 
 * When concatenating strings with the "." operator, it is permitted to break the statement into multiple lines to improve readability. In these cases, each successive line should be padded with whitespace such that the "."; operator is aligned under the "=" operator:
-> $sql = "SELECT `uID`, `uName` FROM `Users` "
->      . "WHERE `uName ` = 'andrew' "
->      . "ORDER BY `uName` ASC ";
+```
+$sql = "SELECT uID, uName FROM Users "
+     . "WHERE uName = 'andrew' "
+     . "ORDER BY uName ASC ";
+```
 
 ### Arrays
 Numerically Indexed Arrays
 * Negative numbers are not permitted as indicies
 * It is strongly recommended that all arrays have a base index of 0.
 * When declarining indexed arrays with the array construct, a trailing space must be added after each comma delimiter to improve readability:
-> $sampleArray = array(1, 2, 3, 'Concrete');
+
+```
+$sampleArray = array(1, 2, 3, 'Concrete');
+```
 
 Associative Arrays
 * When declaring associative arrays with the array construct, it is encouraged to break the statement into multiple lines. In this case, each successive line must be padded with whitespace such that both the keys and the values are aligned. 
@@ -68,16 +80,19 @@ Associative Arrays
 #### Switch Statements
 * Control statements are written with the "switch" construct must have a single space before the opening parenthesis of the conditional statement, and also a single space after the closing parenthesis.
 * All content within the "switch" statement must be indented with 4 spaces. Content under each "case" statement must be indented an additional 4 spaces.
-> switch ($numPeople) {
->     case 1:
->         break;
-> 
->     case 2:
->         break;
-> 
->     default:
->         break;
-> }
+
+```
+switch ($numPeople) {
+    case 1:
+        break;
+
+    case 2:
+        break;
+
+    default:
+        break;
+}
+```
 
 #### Alternative syntax
 * PHP's [alternative syntax for control structures](php.net/alternative_syntax) is not allowed.
