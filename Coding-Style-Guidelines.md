@@ -26,9 +26,9 @@ All core libraries adhere to PSR-4 with **no** modifications. What does that mea
 	
 Can be found at 
 
-	concrete/core/Page/Page.php
+	concrete/src/Page/Page.php
 	
-PSR-4 basically states that projects can map different namespace prefixes to arbitrary starting directories. That's what we're doing.
+PSR-4 basically states that projects can map different namespace prefixes to arbitrary starting directories. That's what we're doing (with the exception of 'Core' replaced by 'src').
 
 If you are writing code that belongs in the core source directory, you **must** adhere to PSR-4 as is. Classes must be capitalized, etc...
 
