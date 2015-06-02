@@ -28,13 +28,13 @@ Can be found at
 
 	concrete/src/Page/Page.php
 	
-PSR-4 basically states that projects can map different namespace prefixes to arbitrary starting directories. That's what we're doing (with the exception of 'Core' replaced by 'src').
+PSR-4 basically states that projects can map different namespace prefixes to arbitrary starting directories. That's what we're doing.
 
 If you are writing code that belongs in the core source directory, you **must** adhere to PSR-4 as is. Classes must be capitalized, etc...
 
 #### Modifications
 
-For classes that do not exist within the core/ directory (such as block controllers, attribute controllers, etc...) We ask that you name your controllers with the same capitalization that PSR-4 requires, but you name your files with concrete5's classic lowercase + underscore method. These files will be converted by camelcasing those filenames on the fly. 
+For classes that do not exist within the src/ directory (such as block controllers, attribute controllers, etc...) We ask that you name your controllers with the same capitalization that PSR-4 requires, but you name your files with concrete5's classic lowercase + underscore method. These files will be converted by camelcasing those filenames on the fly. 
 
 What does that mean? The blocks directory and its contents still looks the same as concrete5 before 5.7. For example, the Page List block's controller is still located at 
 
