@@ -2,7 +2,7 @@
 
 ## Note
 
-This is copied from concrete5.org, and can be found [here](http://www.concrete5.org/documentation/developers/system/coding-style-guidelines-5-7/)
+This is copied from concrete5.org, and can be found [here](https://www.concrete5.org/documentation/developers/5.7/background/coding-style-guidelines/)
 
 ## PHP
 
